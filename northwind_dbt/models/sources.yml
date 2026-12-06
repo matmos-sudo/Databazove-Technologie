@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: "Surové (raw) zdrojové tabuľky databázy Northwind načítané z CSV súborov."
+    schema: bronze
+    tables:
+      - name: categories
+        description: "Kategórie produktov (categories.csv)"
+      - name: customers
+        description: "Zákazníci spoločnosti Northwind (customers.csv)"
+      - name: employees
+        description: "Zamestnanci / obchodní zástupcovia (employees.csv)"
+      - name: suppliers
+        description: "Dodávatelia produktov (suppliers.csv)"
+      - name: shippers
+        description: "Prepravcovia objednávok (shippers.csv)"
+      - name: products
+        description: "Katalóg produktov (products.csv)"
+      - name: orders
+        description: "Hlavičky objednávok (orders.csv)"
+      - name: orderdetails
+        description: "Položky jednotlivých objednávok (orderdetails.csv)"

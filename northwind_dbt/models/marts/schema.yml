@@ -1,0 +1,172 @@
+version: 2
+
+models:
+  - name: dim_countries
+    description: "Poddimenzia krajín (snehová vločka pre geografiu zákazníkov a dodávateľov)."
+    columns:
+      - name: country_id
+        data_tests:
+          - unique
+          - not_null
+      - name: country_name
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_cities
+    description: "Poddimenzia miest napojená na dim_countries."
+    columns:
+      - name: city_id
+        data_tests:
+          - unique
+          - not_null
+      - name: city_name
+        data_tests:
+          - not_null
+      - name: country_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_countries')
+                field: country_id
+
+  - name: dim_categories
+    description: "Poddimenzia kategórií produktov napojená na dim_products."
+    columns:
+      - name: category_id
+        data_tests:
+          - unique
+          - not_null
+      - name: category_name
+        data_tests:
+          - not_null
+
+  - name: dim_suppliers
+    description: "Poddimenzia dodávateľov napojená na dim_cities."
+    columns:
+      - name: supplier_id
+        data_tests:
+          - unique
+          - not_null
+      - name: city_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_cities')
+                field: city_id
+
+  - name: dim_products
+    description: "Dimenzia produktov (napojená na poddimenzie dim_categories a dim_suppliers)."
+    columns:
+      - name: product_id
+        data_tests:
+          - unique
+          - not_null
+      - name: category_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_categories')
+                field: category_id
+      - name: supplier_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_suppliers')
+                field: supplier_id
+
+  - name: dim_customers
+    description: "Dimenzia zákazníkov (napojená na poddimenziu dim_cities)."
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+      - name: city_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_cities')
+                field: city_id
+
+  - name: dim_employees
+    description: "Dimenzia zamestnancov."
+    columns:
+      - name: employee_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_shippers
+    description: "Dimenzia prepravcov."
+    columns:
+      - name: shipper_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    description: "Časová dimenzia (dátum objednávky)."
+    columns:
+      - name: date_id
+        data_tests:
+          - unique
+          - not_null
+      - name: order_date
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_sales
+    description: "Tabuľka faktov predaja (úroveň položky objednávky)."
+    columns:
+      - name: order_detail_id
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        data_tests:
+          - not_null
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+      - name: employee_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_employees')
+                field: employee_id
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: product_id
+      - name: shipper_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_shippers')
+                field: shipper_id
+      - name: date_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_id
+      - name: total_price
+        data_tests:
+          - not_null
